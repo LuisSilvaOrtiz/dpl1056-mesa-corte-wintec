@@ -1,0 +1,33 @@
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Cache de APIs
+cache/
+.cache/
+
+# Credenciales y seguridad
+.env
+.env.*
+*.key
+*.pem
+credentials.json
+secrets.json
+
+# Datos industriales confidenciales
+HOP*.csv
+
+# Sistema operativo
+Thumbs.db
+Desktop.ini
+.DS_Store
+
+# Editores
+.vscode/
+.idea/

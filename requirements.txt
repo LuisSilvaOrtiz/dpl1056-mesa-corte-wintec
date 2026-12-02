@@ -1,12 +1,12 @@
 # Mesa de Corte Wintec - dependencias del notebook
 # Versiones del entorno local; validar en Google Colab.
 pandas==2.2.3
-numpy==2.3.5
-matplotlib==3.10.8
-plotly==6.5.2
-requests==2.32.5
+numpy==2.4.6
+matplotlib==3.10.0
+plotly==5.24.1
+requests==2.32.4
 openpyxl==3.1.5
-nbformat==5.10.4
+nbformat==5.11.1
 seaborn==0.13.2
-urllib3==2.7.0
-ipython==9.14.0
+urllib3==2.5.0
+ipython==7.34.0

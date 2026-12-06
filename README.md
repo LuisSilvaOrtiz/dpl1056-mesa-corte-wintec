@@ -92,6 +92,14 @@ pip install -r requirements.txt
 
 Los registros industriales originales no se publican por motivos de confidencialidad.
 
+### Ejecución en GitHub Codespaces
+
+1. Botón **Code → Codespaces → Create codespace on main** (o la insignia). Tarda 2 a 4 minutos: instala Python 3.12, `requirements.txt` y las extensiones.
+2. Token del BCCh (opcional): GitHub → **Settings → Codespaces → Secrets** → `BCCH_TOKEN`. Sin token se usan los valores de respaldo.
+3. Arrastrar los cinco `HOP*.csv` autorizados a `data/` (git los ignora; no se publican).
+4. Abrir `notebooks/E1_GRUPO_05_Wintec.ipynb` → **Select Kernel → Python 3.12** → **Run All**.
+5. Antes de un commit: **Clear All Outputs**. Al terminar: detener el codespace en github.com/codespaces.
+
 ## 5. Estructura del repositorio
 
 | Elemento | Descripción |

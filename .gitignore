@@ -31,3 +31,14 @@ Desktop.ini
 # Editores
 .vscode/
 .idea/
+
+# Cache del proyecto Wintec
+.cache_wintec/
+
+# Respaldos temporales
+respaldos_e2/
+respaldos_e2.zip
+
+# Archivos temporales
+*.tmp
+*.log

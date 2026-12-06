@@ -131,11 +131,21 @@ La fuente energética sustituye OpenStreetMap según la autorización recibida p
 | Luis Silva | Análisis de sensibilidad y control de versiones |
 | Iván Gallegos | Adquisición y validación de datos |
 
+
 ### Trazabilidad del desarrollo
 
 - [Issue #1 - Sensibilidad de costos](https://github.com/LuisSilvaOrtiz/dpl1056-mesa-corte-wintec/issues/1)
-- [Pull Request #2 - Análisis de sensibilidad](https://github.com/LuisSilvaOrtiz/dpl1056-mesa-corte-wintec/pull/2)
+- [PR #2 - Análisis de sensibilidad](https://github.com/LuisSilvaOrtiz/dpl1056-mesa-corte-wintec/pull/2)
 - [Issue #3 - Adquisición y validación de datos](https://github.com/LuisSilvaOrtiz/dpl1056-mesa-corte-wintec/issues/3)
+- [PR #4 - Actualización del README](https://github.com/LuisSilvaOrtiz/dpl1056-mesa-corte-wintec/pull/4)
+- [PR #5 - Respaldos de fuentes externas](https://github.com/LuisSilvaOrtiz/dpl1056-mesa-corte-wintec/pull/5)
+- [PR #6 - Seguridad del repositorio](https://github.com/LuisSilvaOrtiz/dpl1056-mesa-corte-wintec/pull/6)
+- [PR #7 - Validación de respaldos CSV](https://github.com/LuisSilvaOrtiz/dpl1056-mesa-corte-wintec/pull/7)
+- [PR #8 - Actualización del encabezado del notebook](https://github.com/LuisSilvaOrtiz/dpl1056-mesa-corte-wintec/pull/8)
+
+La rama principal cuenta con protección activa, requiere Pull Requests y al menos una aprobación de otro integrante antes de integrar modificaciones.
+
+
 
 ### Declaración de uso de inteligencia artificial
 

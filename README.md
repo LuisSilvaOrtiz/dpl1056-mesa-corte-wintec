@@ -7,6 +7,8 @@ Diplomado en Ingeniería de Datos con Python - DPL1056
 
 [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/LuisSilvaOrtiz/dpl1056-mesa-corte-wintec/blob/main/notebooks/E1_GRUPO_05_Wintec.ipynb)
 
+[![Open in GitHub Codespaces](https://github.com/codespaces/badge.svg)](https://codespaces.new/LuisSilvaOrtiz/dpl1056-mesa-corte-wintec?quickstart=1)
+
 ## 1. Big Idea
 
 La mejora de la productividad industrial permite compensar parcialmente el incremento de los costos laborales y energéticos, reduciendo el costo operacional estimado por plancha.

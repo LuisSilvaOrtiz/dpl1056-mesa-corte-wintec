@@ -104,6 +104,7 @@ Los registros industriales originales no se publican por motivos de confidencial
 
 | Elemento | Descripción |
 |---|---|
+| .devcontainer/ | Configuración de GitHub Codespaces (Python 3.12 y dependencias) |
 | notebooks/ | Notebook del proyecto |
 | figures/ | Figuras exportadas mediante Python |
 | data/ | Documentación de fuentes y respaldos |

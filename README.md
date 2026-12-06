@@ -1,292 +1,148 @@
 
+# Mesa de Corte Wintec 2026
 
-\# Mesa de Corte Wintec 2026
+Diplomado en Ingeniería de Datos con Python - DPL1056
 
+**Grupo 05 | Entrega 2**
 
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/LuisSilvaOrtiz/dpl1056-mesa-corte-wintec/blob/main/notebooks/E1_GRUPO_05_Wintec.ipynb)
 
-\## 1. Big Idea
+## 1. Big Idea
 
+La mejora de la productividad industrial permite compensar parcialmente el incremento de los costos laborales y energéticos, reduciendo el costo operacional estimado por plancha.
 
+## 2. Preguntas analíticas
 
-La mejora de la productividad industrial permite compensar
+- ¿Cómo afectan el tipo de cambio y la productividad al costo de mano de obra por plancha?
+- ¿Cómo influye el precio de la electricidad en el costo operacional?
+- ¿Qué variable presenta el mayor impacto económico dentro de los escenarios simulados?
 
-el incremento de los costos laborales y energéticos,
+## 3. Principales hallazgos
 
-reduciendo el costo operacional estimado por plancha.
+### Producción y horas operativas
 
+Se obtuvo una correlación de Pearson de 0,8661, considerando 132 jornadas registradas.
 
+![Producción](figures/DISPERSION.png)
 
-\*\*Diplomado en Ingeniería de Datos con Python\*\*
+### Evolución de la productividad
 
+La mediana diaria aumentó desde 18,21 planchas por hora en agosto hasta 21,44 en noviembre.
 
+![Productividad](figures/SERIE.png)
 
-\- Asignatura: DPL1056
+### Costos operacionales
 
-\- Grupo: 05
+Agosto presentó el mayor costo operacional estimado, con 825,73 CLP por plancha.
 
-\- Entrega: 2
+![Costos](figures/barras%20de%20costos.png)
 
-\- Periodo analizado: mayo a noviembre de 2026
+### Mejoras incorporadas en la Entrega 2
 
+Se desarrolló un modelo de sensibilidad con 270 escenarios para el período junio-noviembre de 2026.
 
+Parámetros evaluados:
 
-\## 2. Preguntas analíticas
+- Potencia eléctrica: 10, 15 y 20 kW.
+- Sueldo mensual: USD 810, 900 y 990.
+- Dotación: tres operarios.
+- Productividad: variaciones entre -20 % y +20 %.
 
+### Sensibilidad a la productividad
 
+![Sensibilidad productiva](figures/e2_sensibilidad_productividad.png)
 
-\*\*P1:\*\* ¿Cómo afectan las variaciones del tipo de cambio
+### Sensibilidad energética
 
-y la productividad mensual al costo referencial de mano
+![Sensibilidad energética](figures/e2_sensibilidad_energia.png)
 
-de obra por plancha cortada?
+### Impacto económico por variable
 
+![Gráfico tornado](figures/e2_grafico_tornado.png)
 
+El modelo estima que un aumento de productividad del 20 % podría reducir el costo unitario de noviembre desde 759,37 hasta 632,81 CLP por plancha, manteniendo constantes los costos horarios.
 
-\*\*P2:\*\* ¿Cómo influye la evolución del precio de la
+Los escenarios son hipotéticos y no representan ahorros efectivamente obtenidos.
 
-electricidad y el rendimiento de la mesa de corte
+## 4. Reproducibilidad
 
-en el costo energético estimado por plancha?
+### Requisitos
 
+- Python 3.
+- Google Colab o Jupyter.
+- Dependencias especificadas en requirements.txt.
+- Registros productivos autorizados.
+- Credenciales del Banco Central para consultas en vivo.
 
-
-\## 3. Principales hallazgos
-
-
-
-\### Hallazgo 1: La producción aumenta con las horas operativas
-
-
-
-Se identificó una correlación positiva de 0,8661 entre
-
-las horas operativas y la producción diaria, considerando
-
-132 jornadas registradas.
-
-
-
-!\[Relacion entre produccion y horas](figures/DISPERSION.png)
-
-
-
-\### Hallazgo 2: Noviembre recupera la productividad
-
-
-
-La mediana diaria de productividad aumentó desde
-
-18,21 planchas por hora en agosto hasta 21,44 en noviembre.
-
-
-
-!\[Evolucion temporal de productividad](figures/SERIE.png)
-
-
-
-\### Hallazgo 3: Mayor productividad permite reducir costos
-
-
-
-El costo operacional estimado disminuyó desde
-
-825,73 CLP por plancha en agosto hasta 759,37 CLP
-
-en noviembre, equivalente a una reducción del 8,04%.
-
-
-
-!\[Costos operacionales](figures/barras%20de%20costos.png)
-
-
-
-Los resultados corresponden a un modelo referencial
-
-y no constituyen costos contables reales de Wintec.
-
-
-
-\## 4. Cómo reproducir el análisis
-
-
-
-\[!\[Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/LuisSilvaOrtiz/dpl1056-mesa-corte-wintec/blob/main/notebooks/E1\_GRUPO\_05\_Wintec.ipynb)
-
-
-
-\### Requisitos
-
-
-
-\- Python 3.
-
-\- Google Colab o entorno Jupyter.
-
-\- Bibliotecas indicadas en requirements.txt.
-
-\- Acceso autorizado a los registros productivos.
-
-\- Credenciales del Banco Central para consultas en vivo.
-
-
-
-\### Instalación
-
-
+### Instalación
 
 ```bash
-
 pip install -r requirements.txt
-
 ```
 
+### Ejecución
 
+1. Abrir el notebook mediante el enlace de Colab.
+2. Cargar los archivos productivos autorizados.
+3. Ejecutar las celdas en orden.
+4. Introducir las credenciales cuando corresponda.
+5. Verificar los resultados y las visualizaciones.
 
-\### Ejecución
+Los registros industriales originales no se publican por motivos de confidencialidad.
 
-
-
-1\. Abrir el notebook desde la insignia de Colab.
-
-2\. Reiniciar el entorno de ejecución.
-
-3\. Ejecutar todas las celdas.
-
-4\. Cargar los archivos productivos autorizados.
-
-5\. Introducir las credenciales cuando corresponda.
-
-6\. Verificar las tablas y visualizaciones generadas.
-
-
-
-Los archivos industriales originales no se publican
-
-por motivos de confidencialidad.
-
-
-
-\## 5. Estructura del repositorio
-
-
+## 5. Estructura del repositorio
 
 | Elemento | Descripción |
-
 |---|---|
-
-| notebooks/ | Notebook del análisis |
-
-| figures/ | Visualizaciones exportadas |
-
-| data/ | Documentación y respaldos autorizados |
-
-| src/ | Módulos Python previstos para las mejoras |
-
-| tests/ | Pruebas previstas para las mejoras |
-
-| requirements.txt | Dependencias Python |
-
-| LICENSE | Licencia MIT del código |
-
+| notebooks/ | Notebook del proyecto |
+| figures/ | Figuras exportadas mediante Python |
+| data/ | Documentación de fuentes y respaldos |
+| requirements.txt | Dependencias de Python |
+| LICENSE | Licencia MIT |
 | .gitignore | Exclusiones de seguridad |
-
 | README.md | Documentación principal |
 
+## 6. Fuentes, licencias y limitaciones
 
+- Wintec: registros industriales de uso restringido.
+- Banco Mundial: indicadores WDI.
+- Banco Central de Chile: dólar observado.
+- Comisión Nacional de Energía: histórico PMM SEN.
 
-\## 6. Fuentes y licencias
+Consultar [documentación de datos](data/README.md).
 
+### Limitaciones
 
+- Potencia eléctrica referencial de 15 kW.
+- Remuneraciones estimadas.
+- Precio energético de referencia.
+- Exclusión de mayo del análisis energético.
+- Tiempo operativo estimado mediante intervalos de eventos.
+- Los costos no representan costos contables reales.
 
-| Fuente | Información | Licencia o condiciones |
+La fuente energética sustituye OpenStreetMap según la autorización recibida para la Entrega 1.
 
-|---|---|---|
+## 7. Equipo, contribuciones y uso de IA
 
-| Wintec | Registros productivos | Uso restringido |
+### Integrantes
 
-| Banco Mundial | Indicadores WDI | CC BY 4.0 |
+| Integrante | Responsabilidad |
+|---|---|
+| Luis Silva | Análisis de sensibilidad y control de versiones |
+| Iván Gallegos | Adquisición y validación de datos |
 
-| Banco Central de Chile | Dólar observado | Términos oficiales BCCh |
+### Trazabilidad del desarrollo
 
-| Comisión Nacional de Energía | PMM SEN | Términos oficiales CNE |
+- [Issue #1 - Sensibilidad de costos](https://github.com/LuisSilvaOrtiz/dpl1056-mesa-corte-wintec/issues/1)
+- [Pull Request #2 - Análisis de sensibilidad](https://github.com/LuisSilvaOrtiz/dpl1056-mesa-corte-wintec/pull/2)
+- [Issue #3 - Adquisición y validación de datos](https://github.com/LuisSilvaOrtiz/dpl1056-mesa-corte-wintec/issues/3)
 
+### Declaración de uso de inteligencia artificial
 
+Se utilizó ChatGPT como herramienta de apoyo para el desarrollo de código Python, documentación, interpretación de resultados y orientación sobre Git.
 
-La fuente energética sustituye OpenStreetMap según
+Los integrantes son responsables de revisar, comprender y validar las contribuciones incorporadas.
 
-la autorización recibida para la Entrega 1.
+## Licencia
 
-
-
-La información CNE se obtuvo mediante descarga
-
-programática del histórico oficial como contingencia
-
-ante la indisponibilidad de su API.
-
-
-
-Más información en \[data/README.md](data/README.md).
-
-
-
-\### Limitaciones
-
-
-
-\- Potencia eléctrica estimada de 15 kW.
-
-\- Tres operarios con remuneraciones referenciales.
-
-\- Precio energético de referencia, no tarifa contractual.
-
-\- Mayo excluido del análisis energético.
-
-\- Tiempo operativo estimado mediante intervalos de eventos.
-
-\- Los resultados no representan costos contables reales.
-
-
-
-\## 7. Equipo, contribuciones y uso de IA
-
-
-
-| Integrante | Rol propuesto | Pull Requests |
-
-|---|---|---|
-
-| Luis Silva | Integración y control de versiones | Pendiente |
-
-| Ivan Gallegos | Mejoras analíticas y validación | Pendiente |
-
-
-
-\### Declaración de inteligencia artificial
-
-
-
-Se utilizó ChatGPT de OpenAI como herramienta de apoyo
-
-para la elaboración de código Python, documentación,
-
-interpretación de resultados y orientación sobre Git.
-
-
-
-Los integrantes son responsables de revisar, comprender,
-
-validar y ejecutar los cambios incorporados.
-
-
-
-\## Licencia
-
-
-
-El código propio autorizado se distribuye bajo licencia MIT.
-
-Los datos conservan las condiciones de sus fuentes.
-
-
-
+El código propio autorizado se distribuye bajo licencia MIT. Los datos conservan las condiciones de sus respectivas fuentes.

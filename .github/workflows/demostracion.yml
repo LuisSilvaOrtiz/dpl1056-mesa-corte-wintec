@@ -1,0 +1,59 @@
+
+name: Wintec - Demostracion automatica
+
+on:
+  push:
+    branches:
+      - main
+      - "feat/**"
+  pull_request:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  demostracion:
+    name: Generar y publicar resultados sinteticos
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+
+      - name: Descargar repositorio
+        uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+
+      - name: Configurar Python
+        uses: actions/setup-python@v6
+        with:
+          python-version: "3.13"
+          cache: pip
+
+      - name: Instalar dependencias
+        run: |
+          python -m pip install -r requirements.txt
+
+      - name: Generar datos sinteticos
+        run: |
+          python -m src.datos_sinteticos
+
+      - name: Ejecutar pipeline completo
+        run: |
+          python -m src.pipeline --datos outputs/demo/data --salida outputs/demo/resultados
+
+      - name: Identificar resultados de demostracion
+        run: |
+          echo "Produccion sintetica. No representa datos industriales reales de Wintec." > outputs/demo/resultados/LEEME.txt
+          echo "Costos calculados con respaldos economicos referenciales." >> outputs/demo/resultados/LEEME.txt
+
+      - name: Publicar resultados
+        uses: actions/upload-artifact@v6
+        with:
+          name: wintec-resultados-sinteticos
+          path: outputs/demo/resultados/
+          retention-days: 30
+          if-no-files-found: error

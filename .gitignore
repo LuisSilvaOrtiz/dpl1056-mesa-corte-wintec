@@ -47,3 +47,5 @@ outputs/
 .pytest_cache/
 actualizar_notebook.py
 resolver_conflicto.py
+# Proteccion adicional de registros industriales
+HOP*

@@ -73,11 +73,17 @@ def calcular_productividad(
         "productividad_global": round(
             total_planchas / total_horas, 4
         ),
-        "correlacion_horas_planchas": float(
-            jornadas_validas["horas"].corr(
-                jornadas_validas["planchas"]
-            )
-        ),
+      "correlacion_horas_planchas": (
+    float(
+        jornadas_validas["horas"].corr(
+            jornadas_validas["planchas"]
+        )
+    )
+    if len(jornadas_validas) >= 2
+    and jornadas_validas["horas"].nunique() > 1
+    and jornadas_validas["planchas"].nunique() > 1
+    else None
+),
     }
 
     # Validar consistencia de las agregaciones.

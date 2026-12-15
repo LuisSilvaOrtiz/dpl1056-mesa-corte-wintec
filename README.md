@@ -297,9 +297,14 @@ Consultar el estado de ejecución en:
 
 https://github.com/LuisSilvaOrtiz/dpl1056-mesa-corte-wintec/actions
 
-La primera ejecución de integración continua presentó
-un error durante la fase de pruebas. La validación
-definitiva en la nube requiere comprobación adicional.
+La integración continua fue validada mediante GitHub Actions.
+
+Se corrigió una incompatibilidad entre Matplotlib y Pyparsing,
+manteniendo el control estricto de advertencias.
+
+Los workflows automatizan las pruebas, la generación de datos
+sintéticos y la publicación de resultados de demostración,
+sin utilizar registros industriales confidenciales.
 
 ### Resultados generados
 

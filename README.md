@@ -167,3 +167,179 @@ Los integrantes son responsables de revisar, comprender y validar las contribuci
 ## Licencia
 
 El código propio autorizado se distribuye bajo licencia MIT. Los datos conservan las condiciones de sus respectivas fuentes.
+
+---
+
+## 8. Proyecto Integrador (PI)
+
+### Objetivo
+
+Transformar el análisis desarrollado en las entregas E1 y E2
+en un pipeline modular, reproducible y automatizado,
+orientado al procesamiento de registros industriales y al
+análisis de productividad y costos operacionales.
+
+### Arquitectura del pipeline
+
+```mermaid
+flowchart TD
+    A[Registros industriales HOP] --> C[Adquisicion]
+    B[Fuentes economicas externas] --> C
+    S[Datos sinteticos] --> C
+    C --> D[Limpieza y depuracion]
+    D --> E[Indicadores de productividad]
+    E --> F[Costos operacionales]
+    F --> G[Visualizaciones]
+    G --> H[Exportacion CSV JSON PNG]
+    I[Pruebas pytest] --> J[GitHub Actions]
+    J --> S
+    H --> K[Resultados de demostracion]
+```
+
+### Estructura técnica
+
+| Módulo | Responsabilidad |
+|---|---|
+| src/adquisicion.py | Lectura y consolidación de archivos HOP |
+| src/respaldos.py | Recuperación y validación de fuentes externas |
+| src/limpieza.py | Depuración y eliminación de duplicados |
+| src/productividad.py | Indicadores diarios y mensuales |
+| src/costos.py | Cálculo de costos operacionales |
+| src/visualizaciones.py | Generación automática de gráficos |
+| src/pipeline.py | Orquestación del procesamiento |
+| src/datos_sinteticos.py | Generación reproducible de datos ficticios |
+| tests/ | Pruebas unitarias y de integración |
+| .github/workflows/ | Automatización mediante GitHub Actions |
+| outputs/ | Resultados locales excluidos de Git |
+
+### Instalación
+
+Entorno de referencia: Python 3.13.
+
+```bash
+python -m pip install -r requirements.txt
+```
+
+### Ejecución con datos reales
+
+Los cinco archivos industriales originales deben estar
+disponibles en el directorio data/ y contar con autorización
+de Wintec.
+
+```bash
+python -m src.pipeline
+```
+
+Los registros originales no se incluyen en el repositorio
+por motivos de confidencialidad.
+
+### Ejecución reproducible con datos sintéticos
+
+No requiere acceso a los registros industriales originales.
+
+```bash
+python -m src.datos_sinteticos
+python -m src.pipeline --datos outputs/demo/data --salida outputs/demo/resultados
+```
+
+La semilla predeterminada es 42, lo que permite reproducir
+la generación de datos de demostración.
+
+### Validación de resultados reales
+
+| Indicador | Resultado validado |
+|---|---:|
+| Registros originales | 144112 |
+| Fechas inválidas | 0 |
+| Duplicados eliminados | 1 |
+| Activaciones depuradas | 17262 |
+| Horas operativas estimadas | 839.6567 |
+| Jornadas analizadas | 132 |
+| Productividad global | 20.5584 |
+| Correlación de Pearson | 0.8661 |
+| Gráficos generados automáticamente | 5 |
+| Tiempo de ejecución local observado | 2.23 segundos |
+
+La modularización reproduce los indicadores y costos
+mensuales obtenidos en las entregas anteriores.
+
+### Calidad y pruebas automatizadas
+
+```bash
+python -m pytest tests -v -W error
+```
+
+| Componente | Pruebas aprobadas localmente |
+|---|---:|
+| Calidad de datos | 8 |
+| Productividad | 7 |
+| Costos operacionales | 8 |
+| Integración del pipeline | 1 |
+| Total | 24 |
+
+Resultado de la validación local:
+24 pruebas aprobadas, sin errores ni advertencias.
+
+Las pruebas utilizan registros sintéticos y respaldos
+económicos, sin requerir archivos industriales privados.
+
+### Automatización y publicación
+
+El proyecto incorpora dos workflows de GitHub Actions:
+
+- pipeline.yml: instalación de dependencias, validación
+  de sintaxis, ejecución de pruebas y reporte XML.
+- demostracion.yml: generación de datos sintéticos,
+  ejecución del pipeline y publicación de resultados
+  de demostración.
+
+Consultar el estado de ejecución en:
+
+https://github.com/LuisSilvaOrtiz/dpl1056-mesa-corte-wintec/actions
+
+La primera ejecución de integración continua presentó
+un error durante la fase de pruebas. La validación
+definitiva en la nube requiere comprobación adicional.
+
+### Resultados generados
+
+- productividad_diaria.csv
+- productividad_mensual.csv
+- costos_operacionales.csv
+- calidad_datos.json
+- resumen_indicadores.json
+- figures/01_produccion.png
+- figures/02_productividad.png
+- figures/03_correlacion.png
+- figures/04_costos.png
+- figures/05_sensibilidad.png
+
+### Seguridad y confidencialidad
+
+- Los registros industriales originales permanecen privados.
+- Las credenciales no se almacenan en el repositorio.
+- Los resultados locales se excluyen mediante .gitignore.
+- La demostración pública utiliza producción sintética.
+- Los datos sintéticos no representan la producción real.
+- Los costos corresponden a estimaciones referenciales.
+
+### Limitaciones y trabajo futuro
+
+- Validación definitiva de la integración continua en Linux.
+- Incorporación de todas las visualizaciones del notebook
+  al pipeline modular.
+- Ampliación de la adquisición directa desde fuentes externas.
+- Actualización periódica de indicadores.
+- Validación de costos con información contable autorizada.
+- Confirmación de las condiciones de redistribución de CNE.
+
+### Equipo
+
+Grupo 05 - Diplomado en Ingeniería de Datos con Python.
+
+- Luis Silva.
+- Iván Gallegos.
+
+Asignatura: DPL1056.
+Proyecto Integrador: Mesa de Corte Wintec 2026.
+```
